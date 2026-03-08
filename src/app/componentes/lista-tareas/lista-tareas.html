@@ -1,0 +1,31 @@
+<div class="card border-primary shadow">
+  <div class="card-header bg-primary text-white text-center">
+    <h2 class="h4 mb-0">{{ tituloApp }}</h2>
+    <p class="small mb-0">{{ descripcionApp }}</p>
+  </div>
+
+  <div class="card-body">
+    <div class="row g-2 mb-4 border p-3 rounded bg-light">
+      <div class="col-md-6">
+        <input #nuevaTarea type="text" class="form-control" placeholder="Descripción de la tarea">
+      </div>
+      <div class="col-md-4">
+        <input #nuevoResponsable type="text" class="form-control" placeholder="Responsable">
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-success w-100" (click)="agregarNuevaTarea(nuevaTarea, nuevoResponsable)">
+          Añadir
+        </button>
+      </div>
+    </div>
+
+    <h5 class="text-secondary mb-3">Tareas por realizar:</h5>
+    
+    <ul class="list-group shadow-sm">
+      <li *ngFor="let tarea of listaDeTareas" class="list-group-item d-flex justify-content-between align-items-center border-start border-4 border-primary">
+        <span>{{ tarea.descripcion }}</span>
+        <span class="badge bg-info text-dark">{{ tarea.responsable }}</span>
+      </li>
+    </ul>
+  </div>
+</div>
